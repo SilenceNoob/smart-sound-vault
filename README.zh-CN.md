@@ -43,3 +43,6 @@ Smart Sound Vault 是一款为独立游戏开发者和声音设计师打造的�
 ## 支持开发
 
 Smart Sound Vault 可以免费下载和使用。如果它帮你省下了找音效的时间，欢迎通过 **关于 → 捐赠** 自愿支持后续开发。是否捐赠不影响使用。
+<img width="898" height="598" alt="NewCover" src="https://github.com/user-attachments/assets/be160705-122a-4944-9fad-b444ab974778" />
+<img width="416" height="584" alt="ScreenShot01" src="https://github.com/user-attachments/assets/9f6d4527-1dd6-4e0a-bf99-d5a1487e9d26" />
+<img width="956" height="298" alt="ScreenShot02" src="https://github.com/user-attachments/assets/2ea12a9f-0bd9-46b9-bbc4-2e716626c58c" />
