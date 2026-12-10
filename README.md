@@ -1,5 +1,5 @@
 # Smart Sound Vault
-
+<img width="898" height="598" alt="NewCover" src="https://github.com/user-attachments/assets/be160705-122a-4944-9fad-b444ab974778" />
 [English](README.md) · [简体中文](README.zh-CN.md)
 
 Smart Sound Vault is a desktop sound library for indie game developers and sound designers. Describe the sound you need, audition it in your own library, and drag the edited audio straight into your DAW. Try a search like `boots crunching on gravel` when you don’t know the filename.
@@ -43,6 +43,3 @@ Open **About → Check for Updates**. If a new build is available for your platf
 ## Support development
 
 Smart Sound Vault is free to download and use. If it saves you time and you’d like to support its development, you’ll find the donation options under **About → Donate**. Donations are entirely optional.
-<img width="898" height="598" alt="NewCover" src="https://github.com/user-attachments/assets/be160705-122a-4944-9fad-b444ab974778" />
-<img width="416" height="584" alt="ScreenShot01" src="https://github.com/user-attachments/assets/9f6d4527-1dd6-4e0a-bf99-d5a1487e9d26" />
-<img width="956" height="298" alt="ScreenShot02" src="https://github.com/user-attachments/assets/2ea12a9f-0bd9-46b9-bbc4-2e716626c58c" />
