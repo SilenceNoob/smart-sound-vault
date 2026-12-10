@@ -1,175 +1,45 @@
 # Smart Sound Vault
 
-[English](README.md) | [简体中文](README.zh-CN.md)
+[English](README.md) · [简体中文](README.zh-CN.md)
 
-一款桌面音效库管理工具，支持基于 CLAP 的语义音频搜索、专业播放处理、
-AI 音效生成，以及面向 DAW 的高效导出。项目使用 Rust 开发，技术栈包括
-`egui`/`eframe`、`wgpu`、`rodio`/`symphonia` 和 `ort`（ONNX Runtime）。
+Smart Sound Vault 是一款为独立游戏开发者和声音设计师打造的桌面音效库工具。记不清文件名？试着用 `boots crunching on gravel`（靴子踩过碎石的声音）这样的描述在自己的素材库里找音效。找到合适的声音后，可以直接试听、处理，再拖进 DAW。
 
-Smart Sound Vault 面向拥有大量音效素材的用户：组织音频文件夹，通过关键词
-或“语义”快速搜索，配合波形 / 频谱编辑器进行试听与处理，最后将处理结果
-导出或直接拖拽到 DAW 中。
+[下载最新版本](https://github.com/SilenceNoob/smart-sound-vault/releases/latest) · [全部版本与更新日志](https://github.com/SilenceNoob/smart-sound-vault/releases)
+
+这是 Smart Sound Vault 的公开发布仓库，用于提供应用下载、更新日志和应用内自动更新所需的安装包。目前不在此仓库公开应用源码。
 
 ## 主要功能
 
-- **素材库管理**
-  - 扫描文件夹并自动监听文件系统变化
-  - 适合大型素材库，可承载 8 万以上音效文件
-  - 文件树、最近使用、标签、批量打标签、重命名和删除
-  - 元数据展示（格式、时长、采样率、声道、位深、文件大小）
-- **搜索**
-  - 基于 SQLite FTS5 的关键词搜索（支持 `#标签` 过滤）
-  - 基于 CLAP 音频 / 文本嵌入的语义搜索
-  - FTS5 + CLAP 混合搜索，使用倒数排名融合（RRF）合并结果
-  - 可选接入 DeepSeek，自动翻译非英语搜索语句
-  - 基于 CLAP 标签的零样本自动打标签
-- **播放与处理**
-  - 波形图 + 频谱图，支持框选编辑
-  - 播放、暂停、跳转、循环，以及无缝交叉淡化循环
-  - 淡入淡出、音量、播放速度、保持音高变速
-  - 每个声音可保存参数均衡器（EQ）
-  - 响度归一化：关闭、自动或手动设置目标 dBFS
-  - 实时电平表
-- **导出**
-  - 导出选区或整个音频，所有效果都会烘焙进导出结果
-  - 支持导出到指定目录或默认导出目录
-  - 可直接将处理后的音频拖入 DAW 或文件管理器
-- **AI 音效生成**
-  - 用自然语言描述声音，通过 ElevenLabs 生成（需要可选 API key）
-  - 支持无缝循环和可选时长
-- **易用性**
-  - 英文 / 简体中文界面
-  - 主题系统、自定义调色板和背景图片
-  - 常用编辑操作支持撤销 / 重做
-  - 从 GitHub Releases 自动更新，并可回滚到上一版本
+- **整理音效库** — 扫描现有文件夹并跟踪文件变化，用标签、批量打标签和收藏夹整理素材。
+- **按关键词或声音描述查找** — 支持关键词和 `#标签` 筛选，也可以按声音描述做语义搜索，或将两种方式结合起来。还可以用库里已有的一段声音来找相似素材。
+- **试听和处理** — 在波形上框选片段，查看频谱，试听淡入淡出、均衡（EQ）、增益和无缝循环的效果。
+- **将处理结果带进工程** — 把选区或整段声音连同处理效果导出为 WAV，也可以直接拖进 DAW 或文件管理器。
+- **按描述生成音效** — 可选接入 ElevenLabs，需要自行配置 API 密钥。
 
-## 下载
+软件界面支持简体中文和英文。
 
-从 [Releases](../../releases) 获取对应平台的最新版本：
+## 下载与安装
 
-| 平台 | 安装包 |
-|------|--------|
-| Linux x86_64 | `smart-sound-vault-v*-x86_64-unknown-linux-gnu.tar.gz` |
-| Windows x86_64 | `smart-sound-vault-v*-x86_64-pc-windows-msvc.zip` |
-| macOS（Apple Silicon） | `smart-sound-vault-v*-arm64.dmg` |
+打开版本发布页，在 **Assets** 下选择与你的平台对应的安装包。GitHub 自动生成的 **Source code** 压缩包只是发布仓库的快照，不包含应用程序或应用源码。
 
-发布 macOS Intel 版本时，文件名格式为 `smart-sound-vault-v*-x64.dmg`。
+| 平台 | 安装包 | 首次安装 |
+| --- | --- | --- |
+| Windows（x64） | `smart-sound-vault-v*-x86_64-pc-windows-msvc.zip` | 将 ZIP 完整解压到一个文件夹，运行 `Install.cmd` 安装随包附带的 Visual C++ 运行库，再打开 `smart-sound-vault.exe`。 |
+| macOS（Apple 芯片） | `smart-sound-vault-v*-arm64.dmg` | 打开 DMG，把 **Smart Sound Vault** 拖到**应用程序**文件夹。 |
+| Linux（x86_64，部分版本提供） | `smart-sound-vault-v*-x86_64-unknown-linux-gnu.tar.gz` | 解压后运行 `./smart-sound-vault`。如需在应用菜单中添加启动入口，可运行 `./install.sh`。 |
 
-## 安装
+不同版本提供的平台安装包可能不同。如果最新版没有对应的安装包，可以在[全部版本](https://github.com/SilenceNoob/smart-sound-vault/releases)中查找最近一次发布的可用版本。
 
-### Linux
+## 快速上手
 
-```bash
-tar xzf smart-sound-vault-v*-x86_64-unknown-linux-gnu.tar.gz
-./smart-sound-vault
-```
+1. 通过 **库 → 设置库文件夹** 索引整个素材库，或通过 **文件 → 打开** 试听单个音频。
+2. 不下载模型也可以使用**关键词**搜索。需要语义搜索时，在 **工具 → 资源管理器** 下载模型，等待应用为素材建立语义索引。模型下载完成后，推理在本机运行。
+3. 语义搜索可以直接使用英文描述。想用中文等非英文描述时，在**设置**中配置 DeepSeek API 密钥来翻译查询。关键词搜索不需要密钥。
 
-### Windows
+## 更新与回退
 
-解压压缩包，双击 `smart-sound-vault.exe`。
-如果 Windows SmartScreen 提示未知应用，选择
-**更多信息 → 仍要运行**。
+打开 **关于 → 检查更新**。如果你的平台有新版，软件会从 GitHub Releases 下载并安装，完成后点击**立即重启**生效。如果保留了上一版本的备份，可以在 **关于 → 还原上一版本** 中回退。
 
-### macOS
+## 支持开发
 
-打开 `.dmg`，将 **Smart Sound Vault** 拖入 `Applications`。
-
-应用未经过 Apple 公证，因此首次启动可能提示“已损坏”或无法打开。
-清除隔离属性后重新启动即可：
-
-```bash
-xattr -cr "/Applications/Smart Sound Vault.app"
-```
-
-## 首次启动
-
-- 首次运行时，应用会提示下载语义搜索所需的 AI 模型（约 600 MB）。
-  模型下载源可在 **设置** 中切换为 Hugging Face 或 ModelScope。
-- 可通过 **文件 → 打开** 打开单个声音文件，或通过
-  **库 → 设置库文件夹** 索引整个素材库。
-- DeepSeek（搜索语句翻译）和 ElevenLabs（音效生成）API key 均为可选，
-  可在 **设置** 中配置。
-
-## 自动更新
-
-在 **关于** 窗口中点击 **检查更新**。应用会下载新版本、备份当前版本并自动
-重启。如果新版本出现问题，可在关于窗口中使用 **恢复上一版本** 进行回滚。
-
-## 从源码构建
-
-环境要求：
-
-- 较新版本的稳定 Rust 工具链（推荐使用 `rustup`）
-- 可正常工作的桌面窗口系统和音频栈
-- 首次构建需要网络（`ort` 依赖会下载 ONNX Runtime 二进制文件）
-
-```bash
-cargo run --release   # 运行应用
-cargo test            # 运行测试
-```
-
-构建说明：
-
-- Linux / Windows 构建默认使用 CUDA 版 ONNX Runtime
-  （`.cargo/config.toml` 设置了 `ORT_CUDA_VERSION=13`）。
-  如需更广泛的 CUDA 驱动兼容性，可使用
-  `ORT_CUDA_VERSION=cu12 cargo build --release`。
-  CUDA 版本在无 NVIDIA GPU 的机器上仍可使用 CPU 运行。
-- Windows 构建同时包含 DirectML 支持，可在无 CUDA 环境下使用 GPU 加速。
-- macOS 构建使用 CoreML。
-- 仓库中的 `models/` 目录故意保持为空。模型文件会在运行时下载，并通过
-  SHA-256 校验。
-
-## 发布
-
-使用以下脚本构建并上传到 GitHub Releases：
-
-```bash
-scripts/publish.sh [--gen-notes] [tag] [target]
-```
-
-例如：
-
-```bash
-scripts/publish.sh v0.2.0 x86_64-pc-windows-msvc
-```
-
-该脚本需要安装并登录 GitHub CLI（`gh`）。
-
-## 数据与配置
-
-Smart Sound Vault 将所有状态保存在对应平台的数据目录中：
-
-| 平台 | 位置 |
-|------|------|
-| Windows | `%APPDATA%\smart-sound-vault` |
-| macOS | `~/Library/Application Support/smart-sound-vault` |
-| Linux | `~/.local/share/smart-sound-vault`（素材库、索引、模型）和 `~/.config/smart-sound-vault`（设置、日志） |
-
-其中包括 `config.toml`、SQLite 素材库数据库、日志、HNSW 搜索索引和已下载
-的模型文件。
-
-## 常见问题
-
-**Windows 上画面渲染异常**
-
-界面通过 `wgpu` 渲染。如果只有某一台机器出现文字错乱或背景花屏，而其他
-机器正常，可尝试强制切换图形后端：
-
-```powershell
-$env:WGPU_BACKEND="dx12"; .\smart-sound-vault.exe
-$env:WGPU_BACKEND="opengl"; .\smart-sound-vault.exe
-$env:WGPU_BACKEND="vulkan"; .\smart-sound-vault.exe
-```
-
-如果只有某个后端异常，通常是 GPU 驱动问题。请更新显卡驱动、关闭第三方
-覆盖层（overlay），并尝试在 Windows 中关闭“硬件加速 GPU 计划”。
-
-**macOS 提示“应用已损坏”**
-
-参见上方安装说明。应用未签名，使用 `xattr -cr` 可移除隔离属性。
-
-**首次构建下载量很大**
-
-`ort` 依赖在首次编译时会下载预编译的 ONNX Runtime 二进制文件，应用在首次
-启动时还会下载 AI 模型，两者都需要联网。
+Smart Sound Vault 可以免费下载和使用。如果它帮你省下了找音效的时间，欢迎通过 **关于 → 捐赠** 自愿支持后续开发。是否捐赠不影响使用。
