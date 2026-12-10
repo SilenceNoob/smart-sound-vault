@@ -1,184 +1,45 @@
 # Smart Sound Vault
 
-[English](README.md) | [简体中文](README.zh-CN.md)
+[English](README.md) · [简体中文](README.zh-CN.md)
 
-A desktop sound library manager with CLAP-based semantic audio search, pro
-playback tools, AI sound generation, and DAW-friendly export. Built with Rust,
-`egui`/`eframe`, `wgpu`, `rodio`/`symphonia`, and `ort` (ONNX Runtime).
+Smart Sound Vault is a desktop sound library for indie game developers and sound designers. Describe the sound you need, audition it in your own library, and drag the edited audio straight into your DAW. Try a search like `boots crunching on gravel` when you don’t know the filename.
 
-Smart Sound Vault is designed for people with large sound-effect collections:
-organize a folder of audio files, search it by keyword *or by meaning*, preview
-with a full waveform/spectrogram editor, then export or drag the processed
-result straight into a DAW.
+[Download the latest release](https://github.com/SilenceNoob/smart-sound-vault/releases/latest) · [All releases and changelogs](https://github.com/SilenceNoob/smart-sound-vault/releases)
 
-## Highlights
+This is the app’s public release repository. It hosts downloads, release notes, and the files used by the in-app updater. The application source code is not published here.
 
-- **Library management**
-  - Folder scanning with automatic file-system watching
-  - Large-library friendly: designed for collections of 80k+ sounds
-  - File tree, recent files, tags, batch tagging, rename, and delete
-  - Metadata display (format, duration, sample rate, channels, bit depth, size)
-- **Search**
-  - Keyword search via SQLite FTS5 (supports `#tag` filters)
-  - Semantic search with CLAP audio/text embeddings
-  - Hybrid search that fuses FTS5 + CLAP results with reciprocal rank fusion
-  - Optional DeepSeek-powered translation for non-English queries
-  - Zero-shot auto-tagging using CLAP labels
-- **Playback and processing**
-  - Waveform + spectrogram view with selection editing
-  - Play, pause, seek, loop, and seamless crossfade looping
-  - Fade in/out, volume, playback speed, and preserve-pitch time stretching
-  - Per-sound parametric EQ (peaking, low/high shelf, preamp)
-  - Loudness normalization: off, auto, or manual target dBFS
-  - Real-time level meter
-- **Export**
-  - Export a selection or the whole file with all effects baked in
-  - Export to a chosen directory or the configured default directory
-  - Drag processed audio directly to a DAW / file manager
-- **AI sound generation**
-  - Describe a sound and generate it with ElevenLabs (optional API key)
-  - Seamless loop option and optional duration
-- **Quality of life**
-  - English / 简体中文 UI
-  - Theme system, custom color palette, and background image
-  - Undo/redo for common edits
-  - Self-update from GitHub Releases with rollback to the previous version
+## What you can do
 
-## Download
+- **Organize your library.** Index an existing folder, track file changes, and group sounds with tags, batch tagging, and favorites.
+- **Find sounds by name or by meaning.** Search with keywords and `#tag` filters, describe a sound to search by meaning, or combine the two. You can also find sounds similar to a clip in your library.
+- **Audition and edit.** Select a region in the waveform, inspect its spectrogram, and preview fades, EQ, gain, or a seamless loop before exporting.
+- **Take the result into your project.** Export the selected region or the whole sound as a WAV with your edits applied, or drag it straight into your DAW or file manager.
+- **Generate a sound from a prompt.** The optional ElevenLabs integration requires your own API key.
 
-Grab the latest build for your platform from
-[Releases](../../releases):
+The interface is available in English and Simplified Chinese.
 
-| Platform | Package |
-|----------|---------|
-| Linux x86_64 | `smart-sound-vault-v*-x86_64-unknown-linux-gnu.tar.gz` |
-| Windows x86_64 | `smart-sound-vault-v*-x86_64-pc-windows-msvc.zip` |
-| macOS (Apple Silicon) | `smart-sound-vault-v*-arm64.dmg` |
+## Download and install
 
-macOS Intel builds are published as `smart-sound-vault-v*-x64.dmg` when
-available.
+Open a release and choose the package for your platform under **Assets**. GitHub’s **Source code** ZIP and TAR.GZ files are snapshots of this release repository. They contain neither the app nor its source code.
 
-## Install
+| Platform | Package | First-time setup |
+| --- | --- | --- |
+| Windows (x64) | `smart-sound-vault-v*-x86_64-pc-windows-msvc.zip` | Extract the entire ZIP to a folder. Run `Install.cmd` to install the bundled Visual C++ runtime, then open `smart-sound-vault.exe`. |
+| macOS (Apple Silicon) | `smart-sound-vault-v*-arm64.dmg` | Open the DMG and drag **Smart Sound Vault** into **Applications**. |
+| Linux (x86_64, when available) | `smart-sound-vault-v*-x86_64-unknown-linux-gnu.tar.gz` | Extract the archive and run `./smart-sound-vault`. Run `./install.sh` if you’d like an app-menu shortcut. |
 
-### Linux
+Package availability varies by release. If the latest release doesn’t have a build for your platform, check [all releases](https://github.com/SilenceNoob/smart-sound-vault/releases) for the most recent compatible package.
 
-```bash
-tar xzf smart-sound-vault-v*-x86_64-unknown-linux-gnu.tar.gz
-./smart-sound-vault
-```
+## Get started
 
-### Windows
+1. Choose **Library → Set Library Folder** to index your collection, or **File → Open** to audition a single file.
+2. Use **Keyword** search to find sounds without downloading a model. For semantic search, open **Tools → Resource Manager**, download the model, and let the app index your sounds for semantic search. Inference runs locally once the model is installed.
+3. Try an English phrase in semantic search. If you want to use non-English phrases, configure a DeepSeek API key in **Settings** to translate those queries. Keyword search does not need a key.
 
-Unzip the archive and double-click `smart-sound-vault.exe`.
-If Windows SmartScreen warns that the app is unknown, choose
-**More info → Run anyway**.
+## Update or roll back
 
-### macOS
+Open **About → Check for Updates**. If a new build is available for your platform, the app downloads and installs it from GitHub Releases. Click **Restart Now** to start using it. If the previous version was backed up, **About → Restore Previous Version** lets you switch back.
 
-Open the `.dmg` and drag **Smart Sound Vault** into `Applications`.
+## Support development
 
-The app is not notarized, so the first launch may report that it is
-"damaged" or blocked. Clear the quarantine flag, then launch again:
-
-```bash
-xattr -cr "/Applications/Smart Sound Vault.app"
-```
-
-## First launch
-
-- On first run the app offers to download the AI models required for semantic
-  search (roughly 600 MB). The model source can be switched between Hugging
-  Face and ModelScope in **Settings**.
-- Open a sound with **File → Open**, or set a library folder with
-  **Library → Set Library Folder** to index a whole collection.
-- DeepSeek (query translation) and ElevenLabs (sound generation) API keys are
-  optional and can be configured in **Settings**.
-
-## Auto-update
-
-Open **About** and click **Check for Updates**. Smart Sound Vault downloads the
-new release, backs up the current binary, and restarts automatically. If a new
-version misbehaves, use **Restore Previous Version** in the About window.
-
-## Building from source
-
-Prerequisites:
-
-- A recent stable Rust toolchain (`rustup`)
-- A desktop platform with a working window system and audio stack
-- Network access on the first build (ONNX Runtime binaries are downloaded by
-  the `ort` crate)
-
-```bash
-cargo run --release   # run
-cargo test            # run the test suite
-```
-
-Build notes:
-
-- Linux/Windows builds use the CUDA variant of ONNX Runtime by default
-  (`.cargo/config.toml` sets `ORT_CUDA_VERSION=13`). Build with
-  `ORT_CUDA_VERSION=cu12` if you need broader CUDA driver coverage. The CUDA
-  runtime still works on CPU-only machines.
-- Windows builds also include DirectML support for GPU-agnostic acceleration.
-- macOS builds use CoreML.
-- The `models/` directory in this repository is intentionally empty. Model
-  files are downloaded at runtime and verified with SHA-256.
-
-## Releasing
-
-Releases are built and uploaded to GitHub Releases with:
-
-```bash
-scripts/publish.sh [--gen-notes] [tag] [target]
-```
-
-For example:
-
-```bash
-scripts/publish.sh v0.2.0 x86_64-pc-windows-msvc
-```
-
-The script requires the GitHub CLI (`gh`) to be installed and authenticated.
-
-## Data and configuration
-
-Smart Sound Vault stores all state under the platform data directories:
-
-| Platform | Location |
-|----------|----------|
-| Windows | `%APPDATA%\smart-sound-vault` |
-| macOS | `~/Library/Application Support/smart-sound-vault` |
-| Linux | `~/.local/share/smart-sound-vault` (library, index, models) and `~/.config/smart-sound-vault` (settings, logs) |
-
-This includes `config.toml`, the SQLite library database, logs, the HNSW
-search index, and downloaded models.
-
-## Troubleshooting
-
-**Graphics corruption on Windows**
-
-The UI renders through `wgpu`. If text glyphs or the background look corrupted
-on a specific machine while other machines are fine, try forcing a different
-graphics backend before reporting the issue:
-
-```powershell
-$env:WGPU_BACKEND="dx12"; .\smart-sound-vault.exe
-$env:WGPU_BACKEND="opengl"; .\smart-sound-vault.exe
-$env:WGPU_BACKEND="vulkan"; .\smart-sound-vault.exe
-```
-
-If only one backend misbehaves, the problem is usually a GPU driver issue.
-Update the GPU driver, disable third-party overlays, and try disabling
-Hardware-Accelerated GPU Scheduling in Windows.
-
-**macOS "damaged app"**
-
-See the install section above. The binary is unsigned; `xattr -cr` removes the
-quarantine flag.
-
-**First build downloads a lot of data**
-
-The `ort` dependency downloads prebuilt ONNX Runtime binaries on the first
-compile, and the app downloads AI models on first launch. Both require network
-access.
+Smart Sound Vault is free to download and use. If it saves you time and you’d like to support its development, you’ll find the donation options under **About → Donate**. Donations are entirely optional.
